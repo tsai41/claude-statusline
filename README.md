@@ -165,3 +165,16 @@ looks by default, so the two need no further configuration to meet:
 ```
 
 Restart Claude Code.
+
+### Session pressure metadata
+
+With usage output configured, a separate sibling directory named by adding
+“.sessions” to the usage directory receives small, private per-session pressure
+snapshots. They include observed time, session identity, the context remaining
+percentage when provided, and valid 5-hour / 7-day remaining percentages and
+reset times. Missing/null/expired values are not assumed to be 0. The file is
+keyed by SHA-256 of session id, a NUL separator, and the canonical transcript
+path. It does not contain the transcript or raw provider payload, only metadata.
+A consumer may use these advisory observations to prepare continuation state;
+the statusline never launches another session or calls a model. Observations
+may reflect the last response rather than the latest actual context or quota.

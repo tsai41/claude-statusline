@@ -123,11 +123,17 @@ var (
 func main() {
 	currentFlags = parseFlags(os.Args[1:])
 
-	var input Input
-	if err := json.NewDecoder(os.Stdin).Decode(&input); err != nil {
+	var raw json.RawMessage
+	if err := json.NewDecoder(os.Stdin).Decode(&raw); err != nil {
 		fmt.Fprintf(os.Stderr, "Failed to decode input: %v\n", err)
 		os.Exit(1)
 	}
+	var input Input
+	if err := json.Unmarshal(raw, &input); err != nil {
+		fmt.Fprintf(os.Stderr, "Failed to decode input: %v\n", err)
+		os.Exit(1)
+	}
+	writeSessionPressure(raw)
 	render(input, os.Stdout)
 }
 
