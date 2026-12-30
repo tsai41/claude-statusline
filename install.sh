@@ -4,7 +4,7 @@ set -e
 BINARY="$HOME/.claude/statusline-go"
 
 echo "Building statusline..."
-go build -o "$BINARY" main.go
+go build -o "$BINARY" .
 chmod +x "$BINARY"
 
 echo "Done. Binary at $BINARY"
